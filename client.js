@@ -236,10 +236,36 @@ window.__ModuleLoader__.load({
       return null;
     }
 
+    /**
+     * The slot entry root that contains our seat. The renderer gives every entry
+     * of a `list` slot its own anchor (`[data-slot-item]`, `display: contents`),
+     * so the seat's own siblings are empty — the collectable entries are the
+     * siblings of that wrapper, not of the seat. Falls back to the nearest
+     * `display: contents` ancestor (a renderer that wraps entries without the
+     * attribute) and finally to the seat itself (an entry that is not wrapped).
+     * @param seat - our own seat element.
+     * @returns the entry root whose siblings are the collectable entries.
+     */
+    function entryRootOf(seat) {
+      if (typeof seat.closest === 'function') {
+        var wrapper = seat.closest('[data-slot-item]');
+        if (wrapper !== null) return wrapper;
+      }
+      var node = seat;
+      var guard = 0;
+      while (node.parentElement !== null && guard < 32) {
+        var parent = node.parentElement;
+        if (parent.hasAttribute('data-slot') || !isContents(parent)) break;
+        node = parent;
+        guard += 1;
+      }
+      return node;
+    }
+
     /** The slot entries registered after ours, in render order. */
     function collectEntries(seat) {
       var entries = [];
-      var node = seat.nextElementSibling;
+      var node = entryRootOf(seat).nextElementSibling;
       while (node !== null) {
         /* A retired cell renders this marker: it contributes no button. */
         if (!node.hasAttribute('data-slot-error')) entries.push(node);
@@ -515,11 +541,17 @@ window.__ModuleLoader__.load({
       var hostRef = React.useRef(null);
       openRef.current = open;
 
-      /** Close and remember it; every close path goes through here. */
-      function closeTray() {
+      /**
+       * Close and remember it; every close path goes through here.
+       * @param remember - whether this close is the user's choice. An automatic
+       *   close (the slot is still empty on first paint, before the sibling
+       *   plugins have registered) must NOT overwrite the stored preference:
+       *   doing so permanently defeats the one-time first-install open.
+       */
+      function closeTray(remember) {
         openRef.current = false;
         setOpen(false);
-        writeOpen(false);
+        if (remember !== false) writeOpen(false);
       }
 
       /**
@@ -536,7 +568,12 @@ window.__ModuleLoader__.load({
           hostRef.current = host;
 
           if (openRef.current && host !== null) {
-            placeEntries(seat, host, panelRef.current, entries);
+            /* A tray with nothing measurable (every entry still unmounted, or
+             * a zero-sized chip) would leave the entries in the measuring
+             * posture: absolutely positioned and hidden, so they would vanish
+             * from the row without ever reaching the panel. Fall back to the
+             * collapsed posture instead, which hides them in one known way. */
+            if (placeEntries(seat, host, panelRef.current, entries) === 0) hideEntries(entries);
           } else {
             hideEntries(entries);
             if (host !== null && host.style.position === 'relative') host.style.position = '';
@@ -561,7 +598,7 @@ window.__ModuleLoader__.load({
             countRef.current = next;
             setCount(next);
           }
-          if (next === 0 && openRef.current) closeTray();
+          if (next === 0 && openRef.current) closeTray(false);
         } catch (error) {
           /* Never leave the row in a half-applied state. */
           try {
@@ -571,7 +608,7 @@ window.__ModuleLoader__.load({
           } catch (ignored) {
             /* the row keeps its own styles */
           }
-          closeTray();
+          closeTray(false);
         }
       }
 
@@ -676,7 +713,8 @@ window.__ModuleLoader__.load({
       /* A session switch folds the tray again. */
       React.useEffect(function () {
         if (lastSessionId !== null && lastSessionId !== props.sessionId) {
-          closeTray();
+          /* Automatic: switching sessions must not erase the user's choice. */
+          closeTray(false);
           var seat = seatRef.current;
           if (seat !== null) {
             /* The new session may render a different set of entries. */

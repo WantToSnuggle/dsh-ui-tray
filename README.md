@@ -33,7 +33,7 @@
 
 ## 安装与启用
 
-插件以本地目录形式装在 `%USERPROFILE%\.dsh\profiles\desktop`：
+插件以本地目录形式装在 `%USERPROFILE%\.dsh\profiles\web`（Web / 桌面客户端都读这个 profile；`headless`、`tui` 等其它 profile 各自独立）：
 
 ```powershell
 # 在 DSH 里用 Plugin Manager 安装（推荐）：install_bundle，目标为

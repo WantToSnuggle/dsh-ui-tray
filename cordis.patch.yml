@@ -1,8 +1,8 @@
-# DSH Composer Tray bundle patch.
+# DSH UI Tray bundle patch.
 #
 # Inserts the Client-only plugin row. The row has no Host behaviour: the whole
 # feature is the composer tool-row tray contributed to
 # `conversation.input.left` by ./client.js.
 - insert:
     - id: composer-tray
-      name: dsh-composer-tray
+      name: dsh-ui-tray

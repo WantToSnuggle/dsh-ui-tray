@@ -1,4 +1,4 @@
-# 输入框工具收纳 · dsh-composer-tray
+# 界面收纳托盘 · dsh-ui-tray
 
 把输入框底部工具行里的插件按钮收进一个可展开的小托盘：插件装得再多，输入框也只占一行。
 
@@ -17,7 +17,7 @@
 - 该位置后面注册的**所有**插件按钮都被收纳：收起时隐藏，展开时在一个按实际尺寸排布的浮层里显示。
 - 之后新装的插件只要把按钮注册到同一个位置，就会自动被收纳，不需要改这个插件。
 - 顶部工具行本身（`+`、权限、计划、模型、发送）不动。
-- **首次安装后默认展开一次**（让人看见按钮去哪了），之后记住你的选择（`localStorage` 键 `dsh-composer-tray/open`），默认收起。
+- **首次安装后默认展开一次**（让人看见按钮去哪了），之后记住你的选择（`localStorage` 键 `dsh-ui-tray/open`），默认收起。
 - 被收纳的按钮里只要有一个开关是「开」的状态（`aria-pressed` / `aria-checked` / `data-state`），箭头右下角会亮一个小圆点——收起开关不能丢掉「它开着」这个信息。
 - 点击外部、按 `Esc`、切换会话时自动收起。
 
@@ -37,7 +37,7 @@
 
 ```powershell
 # 在 DSH 里用 Plugin Manager 安装（推荐）：install_bundle，目标为
-#   link:C:\Users\<你>\Documents\deepseek-harness\default-workspace\plugins\dsh-composer-tray
+#   link:C:\Users\<你>\Documents\deepseek-harness\default-workspace\plugins\dsh-ui-tray
 # 或手工在 profile 的 package.json 里加依赖并放到 dsh.profile.bundles
 ```
 

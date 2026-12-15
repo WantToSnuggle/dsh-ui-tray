@@ -1,5 +1,5 @@
 {
-  "name": "dsh-composer-tray",
+  "name": "dsh-ui-tray",
   "version": "0.1.0",
   "private": true,
   "type": "module",

@@ -1,4 +1,4 @@
-/* dsh-composer-tray — client bundle (hand-written against the shipped
+/* dsh-ui-tray — client bundle (hand-written against the shipped
  * `window.__ModuleLoader__` closure-factory shape, so no build step is needed).
  *
  * What it does
@@ -56,7 +56,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-composer-tray',
+  id: 'dsh-ui-tray',
   factory: function (require) {
     var module = { exports: {} };
     var exports = module.exports;
@@ -72,8 +72,8 @@ window.__ModuleLoader__.load({
      * that every sibling after it is collectable. The registry only sorts by
      * `order`, so a negative value is fine. */
     var ENTRY_ORDER = -1000000;
-    var NS = 'composer-tray';
-    var OPEN_KEY = 'dsh-composer-tray/open';
+    var NS = 'dsh-ui-tray';
+    var OPEN_KEY = 'dsh-ui-tray/open';
 
     /* Panel geometry (CSS px). PANEL_GAP is mirrored by the panel's
      * `bottom: calc(100% + 8px)`; keep the two in step. */
@@ -84,7 +84,7 @@ window.__ModuleLoader__.load({
     var MIN_PANEL_WIDTH = 140;
     var CARD_EDGE = 8;
 
-    var STYLE_ID = 'dsh-composer-tray/styles';
+    var STYLE_ID = 'dsh-ui-tray/styles';
 
     /* Inline properties this plugin may write on a collected element. */
     var STYLE_PROPS = ['display', 'position', 'left', 'right', 'top', 'bottom', 'margin', 'visibility', 'z-index'];
@@ -173,7 +173,7 @@ window.__ModuleLoader__.load({
       var selector = 'style[data-plugin-css="' + STYLE_ID + '"]';
       if (document.querySelector(selector) !== null) return function () {};
       var tag = document.createElement('style');
-      tag.setAttribute('data-plugin', 'dsh-composer-tray');
+      tag.setAttribute('data-plugin', 'dsh-ui-tray');
       tag.setAttribute('data-plugin-css', STYLE_ID);
       tag.textContent = CSS;
       document.head.appendChild(tag);

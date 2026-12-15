@@ -236,10 +236,27 @@ window.__ModuleLoader__.load({
       return null;
     }
 
+    /**
+     * The slot cell that owns this entry. The renderer wraps every list entry
+     * in its own `<div data-slot-item style="display:contents">` anchor, and
+     * our seat is rendered INSIDE that anchor — so the seat's siblings are
+     * nothing; the sibling entries are siblings of the anchor. Without this
+     * hop the tray would see zero entries and hide itself.
+     * @param seat - our own seat element.
+     * @returns the entry cell to start collecting after.
+     */
+    function ownCell(seat) {
+      if (typeof seat.closest === 'function') {
+        var cell = seat.closest('[data-slot-item]');
+        if (cell !== null) return cell;
+      }
+      return seat;
+    }
+
     /** The slot entries registered after ours, in render order. */
     function collectEntries(seat) {
       var entries = [];
-      var node = seat.nextElementSibling;
+      var node = ownCell(seat).nextElementSibling;
       while (node !== null) {
         /* A retired cell renders this marker: it contributes no button. */
         if (!node.hasAttribute('data-slot-error')) entries.push(node);

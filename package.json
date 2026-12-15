@@ -1,8 +1,16 @@
 {
   "name": "dsh-ui-tray",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Collects the composer's plugin buttons into one collapsible tray above the tool row.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WantToSnuggle/dsh-ui-tray.git"
+  },
+  "homepage": "https://github.com/WantToSnuggle/dsh-ui-tray#readme",
+  "bugs": {
+    "url": "https://github.com/WantToSnuggle/dsh-ui-tray/issues"
+  },
   "license": "MIT",
   "keywords": [
     "dsh",

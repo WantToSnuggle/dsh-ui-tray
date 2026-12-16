@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-tray",
-  "version": "0.1.2",
+  "version": "0.3.0",
   "type": "module",
   "description": "Collects the composer's plugin buttons into one collapsible tray above the tool row.",
   "repository": {

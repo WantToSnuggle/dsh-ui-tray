@@ -1,9 +1,13 @@
 {
   "meta": {
     "title": "UI tray",
-    "description": "Folds the plugin buttons of the composer tool row into one collapsible tray, so the composer stays on a single line however many plugins add a button. A small chevron sits where the buttons were: collapsed it hides every collected button, and opening it shows them in a measured panel above the tool row. Entries registered later in the same slot are collected automatically, and a small dot marks that a collected switch is currently on. Limitation: only the composer's left control slot (conversation.input.left) is collected; buttons elsewhere in the composer stay where they are."
+    "description": "Folds the plugin buttons of the composer tool row into one collapsible tray, so the composer stays on a single line however many plugins add a button. A small chevron sits where the buttons were: collapsed it hides every collected button, and opening it shows them in a measured panel above the tool row. Entries registered later in the same slot are collected automatically, and a small dot marks that a collected switch is currently on. Drag a toolbar tool onto the chevron or the open panel to collect it, or drag a collected tool anywhere outside the tray to hand it back to the toolbar. Collected tools can also be dragged within the panel to change their display order. Your choices are remembered. Limitation: only the composer's left control slot (conversation.input.left) is collected; buttons elsewhere in the composer stay where they are."
   },
   "tray.title": "Plugin tools",
   "tray.open": "Open plugin tools",
-  "tray.close": "Close plugin tools"
+  "tray.close": "Close plugin tools",
+  "tray.empty": "Drag tools here",
+  "tray.dropIn": "Drop to add to tray",
+  "tray.dropOut": "Drop to move back to toolbar",
+  "tray.dropSort": "Drop to reorder"
 }
